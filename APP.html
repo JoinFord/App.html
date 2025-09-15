@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPS & Traffic Light</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(120deg, #2980b9, #6dd5fa);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    overflow: hidden;
+  }
+
+  /* FPS Counter */
+  #fpsCounter {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    color: white;
+    font-weight: bold;
+    background: rgba(0,0,0,0.6);
+    border-radius: 5px;
+    font-family: monospace;
+  }
+
+  /* Traffic Light */
+  .traffic-light {
+    width: 60px;
+    height: 160px;
+    background: #333;
+    border-radius: 20px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .light {
+    width: 40px;
+    height: 40px;
+    background: #555;
+    border-radius: 50%;
+    transition: background 0.5s;
+  }
+
+  .red.active { background: red; }
+  .yellow.active { background: yellow; }
+  .green.active { background: green; }
+</style>
+</head>
+<body>
+
+<div class="traffic-light">
+  <div class="light red"></div>
+  <div class="light yellow"></div>
+  <div class="light green"></div>
+</div>
+
+<div id="fpsCounter">FPS: 0</div>
+
+<script>
+  // FPS Counter
+  let lastFrameTime = performance.now();
+  let fpsCounter = document.getElementById('fpsCounter');
+
+  function updateFPS() {
+    const now = performance.now();
+    const delta = now - lastFrameTime;
+    const fps = Math.round(1000 / delta);
+    lastFrameTime = now;
+    fpsCounter.textContent = `FPS: ${fps}`;
+
+    // Change color based on FPS
+    if(fps >= 50) fpsCounter.style.color = 'green';
+    else if(fps >= 30) fpsCounter.style.color = 'yellow';
+    else fpsCounter.style.color = 'red';
+
+    requestAnimationFrame(updateFPS);
+  }
+  requestAnimationFrame(updateFPS);
+
+  // Traffic Light Animation
+  const lights = document.querySelectorAll('.light');
+  let current = 0;
+
+  function changeLight() {
+    lights.forEach(light => light.classList.remove('active'));
+    lights[current].classList.add('active');
+    current = (current + 1) % lights.length;
+  }
+
+  changeLight();
+  setInterval(changeLight, 1000); // change every second
+</script>
+
+</body>
+</html>
